@@ -17,6 +17,9 @@ public class EntradaAvanzada {
 
         entrada.useLocale(Locale.ENGLISH); // Para usar el punto como serapador decimal
 
+        // entrada = new Scanner(System.in).useLocale(Locale.ENGLISH) ;
+        // Abreviatura
+
         // Nombre
         System.out.print("Dime tu nombre: ");
         nombre = entrada.nextLine();
@@ -49,5 +52,6 @@ public class EntradaAvanzada {
 
         System.out.printf("Vives en: %s\n", direccion);
 
+        entrada.close(); // Debemos cerrar el flujo de entrada de datos
     }
 }
