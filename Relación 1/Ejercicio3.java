@@ -5,10 +5,10 @@ public class Ejercicio3 {
         System.out.println("cat \t\t gato");
         System.out.println("dog \t\t perro");
         System.out.println("machine \t máquina");
-        System.out.println("penguin \t pingüino");
-        System.out.println("light \t\t luz");
-        System.out.println("green \t\t verde");
-        System.out.println("book \t\t libro");
-        System.out.println("pyramid \t pirámide\n");
+        System.out.printf("%-17s%s\n", "penguin", "pingüino");
+        System.out.printf("%-17s%s\n", "light", "luz");
+        System.out.printf("%-17s%s\n", "green", "verde");
+        System.out.printf("%-17s%s\n", "book", "libro");
+        System.out.printf("%-17s%s\n", "pyramid", "pirámide");
     }
 }

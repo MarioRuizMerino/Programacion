@@ -3,7 +3,7 @@ public class Ejercicio4 {
 
         System.out.println("Horario:");
         System.out.println("Hora \t\t Lunes \t\t Martes \t Miércoles \t Jueves \t Viernes");
-        System.out.println("8:15-9:15 \tSostenibilidad \t IPE \t\t BBDD \t\t IPE \t\t Programación);
+        System.out.println("8:15-9:15 \tSostenibilidad \t IPE \t\t BBDD \t\t IPE \t\t Programación");
         System.out.println("9:15-10:15 \tDigitalización \t IPE \t\t BBDD \t\t LMSGI \t\t Programación");
         System.out.println("10:15-11:15 \t Programación \t Programación \t Sistemas \t BBDD \t \t Sistemas");
         System.out.println("11:15-11:45 \t Recreo \t Recreo \t Recreo \t Recreo \t Recreo");
