@@ -54,7 +54,7 @@ public class Colores {
         int b = 13;
         int resultado = a * b;
         float c = 14.4f;
-        String cadena = "Sayonara, baby"
+        String cadena = "Sayonara, baby";
 
         System.out.printf("El resultado de multiplicar " + a + " y " + b + " es " + resultado + "\n");
         System.out.printf("El resultado de multiplicar %d y %d es %d\n",a,b,resultado) ;
