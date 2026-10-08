@@ -1,4 +1,4 @@
-public class Ejercicio03 {
+public class CalculoAreas {
     public static void main(String[] args) {
         System.out.println("--- Menú de cálculo de áreas ---");
         System.out.println(" 1. Cuadrado");

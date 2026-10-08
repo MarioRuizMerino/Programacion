@@ -1,6 +1,6 @@
 
 
-public class Ejercicio02 {
+public class Meses {
     public static void main(String[] args) {
         System.out.print("Introduce el número del mes: ");
         int mes = Integer.parseInt(System.console().readLine());

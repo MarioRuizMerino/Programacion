@@ -1,4 +1,4 @@
-public class Ejercicio01 {
+public class MayorMenorJubilado {
     public static void main(String[] args){
         System.out.print("Introduce tu edad: ");
         int edad = Integer.parseInt(System.console().readLine());
