@@ -108,8 +108,8 @@ public class Ejercicio9 {
                     }
                 if (dia >21 && dia <=31){
                     System.out.println("Su horóscopo es capricornio");
-                }
                 break;
+                }
         }
     }
 }
