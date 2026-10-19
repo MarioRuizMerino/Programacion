@@ -1,3 +1,5 @@
+import clases.Gato;
+
 public class PooA {
     public static void main(String[] args) {
 
@@ -12,17 +14,17 @@ public class PooA {
 
         garfield.maulla();
 
-        System.out.printf("El gato se llama %s y tiene %d años \n", garfield.nombre, garfield.edad);
+        System.out.printf("El gato se llama %s y tiene %d años \n", garfield.getNombre(), garfield.getEdad());
 
         gatoConBotas = new Gato() ;
-        gatoConBotas.nombre = "Gato con Botas" ;
+        gatoConBotas.nombre = "clases.Gato con Botas" ;
         gatoConBotas.edad = 7;
         gatoConBotas.color = "naranja";
         gatoConBotas.raza = "atigrado";
         gatoConBotas.peso = 5f;
         gatoConBotas.sexo = "macho";
 
-        System.out.printf("El gato se llama %s y tiene %d años \n", gatoConBotas.nombre, gatoConBotas.edad);
+        System.out.printf("El gato se llama %s y tiene %d años \n", gatoConBotas.getNombre(), gatoConBotas.getEdad());
 
         gatoConBotas.come();
     }
