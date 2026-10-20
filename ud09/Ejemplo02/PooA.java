@@ -1,4 +1,6 @@
-import clases.Gato;
+package Ejemplo02;
+
+import Ejemplo02.clases.Gato;
 
 public class PooA {
     public static void main(String[] args) {

@@ -16,7 +16,7 @@
 //  batería NUNCA puede ser negativa.
 //  - cargar(): aumenta la batería en el porcentaje indicado como parámetro, sin superar el 100%.
 
-// Clase Main
+// Clase Ejemplo02.Main
 // 1. Crea dos teléfonos de diferentes marcas y modelos.
 // 2. Muestra la información de ambos.
 // 3. Utiliza el primer teléfono durante 15 minutos.

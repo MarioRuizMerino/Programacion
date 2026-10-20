@@ -15,6 +15,10 @@ public class Animal {
         this.edad = edad;
     }
 
+    public void hablar(){
+        System.out.println("---");
+    }
+
     @Override
     public String toString() {
         return this.nombre + "-" + this.edad + " años\n";
