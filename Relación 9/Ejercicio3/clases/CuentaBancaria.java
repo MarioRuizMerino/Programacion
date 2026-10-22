@@ -3,11 +3,11 @@ package clases;
 public class CuentaBancaria {
 
     private String titular;
-    private int saldo;
+    private float saldo;
 
     public CuentaBancaria(String titular) {
         this.titular = titular;
-        this.saldo = 0;
+        this.saldo = 0f;
     }
 
     public void ingresar(int dinero){

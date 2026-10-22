@@ -1,52 +1,51 @@
 package clases;
 
+/**
+ * Otra clase hija de Animal.
+ * Hereda lo mismo que Perro, pero sobrescribe los métodos a su manera
+ * y añade ronronea(), que solo existe en Gato.
+ */
 public class Gato extends Animal {
 
-    // atributos / propiedad
-    private String nombre;
-    private String raza;
-    private String color;
-    private String sexo;
-
-    int edad;
-    float peso;
-
-    // constructor de la clase
-    // es un metodo especial que inizializa el estao del obejto
-    // debe llamarse igual que la clase
-    void Gato(String nombre, int edad, float peso) {
-
-        super(nombre, edad);
-
-        this.peso = peso;
-
+    /**
+     * Crea un gato utilizando el constructor de Animal.
+     * @param nombre
+     */
+    public Gato(String nombre) {
+        super(nombre) ;
     }
 
-    // GETTER
-//    public String getNombre()  {
-//        return this.nombre;
-//    }
-//
-//    public int getEdad()  {
-//        return this.edad;
-//    }
-
-    // SETTER: permiten modificar el estado del objeto
-    public void setRaza(String raza)  {
-        this.raza = raza;
-    }
-
-    // métodos (acciones que realiza)
-    public void maulla() {
-        System.out.println("Miauuuuuuu!");
-    }
-
+    /**
+     * Método propio de Gato. No está en Animal, así que una variable
+     * de tipo Animal no puede llamarlo aunque el objeto sea un gato.
+     */
     public void ronronea() {
-        System.out.println("Brrrrrrrrr!");
+        System.out.printf("%s hace: Brrrrrrrr!!\n", getNombre()) ;
     }
 
-    public void come() {
-        System.out.println("Ñam!!");
+    /**
+     * Sobrescribe el método para mostrar el maullido.
+     */
+    @Override
+    public void hablar() {
+        System.out.printf("%s dice: Miaaaauuuuu!!\n", getNombre()) ;
+    }
+
+    /**
+     * Interactúa de forma diferente según el tipo de animal.
+     * El gato bufa si se encuentra con un perro y, si es un gato, actúa por defecto.
+     */
+    @Override
+    public void interactuar(Animal animal) {
+
+        // instanceof pregunta si el objeto es, en concreto, un Perro.
+        if (animal instanceof Perro) {
+            System.out.printf("%s se le eriza el pelo y bufa a %s\n", getNombre(), animal.getNombre()) ;
+        } else {
+
+            // super.interactuar(...) usa la versión del padre, no esta.
+            super.interactuar(animal) ;
+        }
     }
 
 }

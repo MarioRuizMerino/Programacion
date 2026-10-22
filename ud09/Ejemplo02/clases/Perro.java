@@ -1,52 +1,38 @@
 package clases;
 
+/**
+ * Clase hija, o subclase.
+ * extends Animal significa que un Perro es un Animal: hereda hablar()
+ * e interactuar(), y aquí se adaptan a un perro. El nombre no se hereda
+ * a la vista: se consulta con getNombre().
+ */
 public class Perro extends Animal {
 
-    // atributos / propiedad
-    private String nombre;
-    private String raza;
-    private String color;
-    private String sexo;
-
-    int edad;
-    float peso;
-
-    // constructor de la clase
-    // es un metodo especial que inizializa el estao del obejto
-    // debe llamarse igual que la clase
-    void Perro(String nombre, int edad, float peso) {
-
-        super(nombre, edad);
-
-        this.peso = peso;
-
+    /**
+     * Crea un perro utilizando el constructor de Animal.
+     * super(nombre) tiene que ser la primera instrucción del constructor hijo.
+     * @param nombre
+     */
+    public Perro(String nombre) {
+        super(nombre) ;
     }
 
-    // GETTER
-//    public String getNombre()  {
-//        return this.nombre;
-//    }
-//
-//    public int getEdad()  {
-//        return this.edad;
-//    }
-
-    public void habla(){
-        System.out.println("Guau!");
+    /**
+     * Sobrescritura: misma firma que Animal.hablar(), otro comportamiento.
+     * @Override avisa al compilador de que se está reemplazando el método del padre.
+     */
+    @Override
+    public void hablar() {
+        System.out.printf("%s dice: Guau!! Guau!!\n", getNombre()) ;
     }
 
-    // SETTER: permiten modificar el estado del objeto
-    public void setRaza(String raza)  {
-        this.raza = raza;
-    }
-
-    // métodos (acciones que realiza)
-    public void ladra() {
-        System.out.println("Guauuu!");
-    }
-
-    public void come() {
-        System.out.println("Ñam!!");
+    /**
+     * Define cómo interactúa un animal con otro.
+     * El perro juega con cualquier animal.
+     */
+    @Override
+    public void interactuar(Animal animal) {
+        System.out.printf("%s mueve la cola y juega con %s\n", getNombre(), animal.getNombre()) ;
     }
 
 }

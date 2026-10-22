@@ -1,6 +1,6 @@
 package clases.Personaje;
 
-public class main {
+public class Main {
 
     public static void main(String[] args) {
         clases.Personaje nathanDrake = new clases.Personaje("Nathan Drake",20);
