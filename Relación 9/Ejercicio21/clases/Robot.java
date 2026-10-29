@@ -53,11 +53,19 @@ public class Robot {
             estado = estado + "#";
         }
 
-        while(estado.length()-10 < 0){
+        if (estado.length() <3) {
+            estado = "\033[31m" + estado + "\033[0m" ;
+        } else if (estado.length() < 6) {
+            estado = "\033[32m" + estado + "\033[0m" ;
+        } else if (estado.length() < 10) {
+            estado = "\033[33m" + estado + "\033[0m" ;
+        }
+
+        while(estado.length()- < 0){
             estado = estado + "-";
         }
 
-        System.out.printf("%s [%s]\n",this.nombre,estado);
+        System.out.printf("%s [%s] %d%%\033[0m\n",this.nombre,estado, this.bateria);
     }
 
     public void limpiar(int zonas){
