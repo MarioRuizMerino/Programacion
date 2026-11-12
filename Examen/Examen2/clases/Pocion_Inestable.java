@@ -28,7 +28,7 @@ public class Pocion_Inestable extends Pocion{
             System.out.println("**ERROR: Entropía inferior a 3");
         }
         else{
-            fabricar();
+            super.fabricar();
             devuelve = true;
         }
         return devuelve ;
