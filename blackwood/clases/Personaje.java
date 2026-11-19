@@ -6,26 +6,26 @@ public class Personaje {
     private int energia;
     private final int ENERGIAMAXIMA = 100;
 
-    Personaje(String nombre, int energia) {
+    public Personaje(String nombre, int energia) {
         this.nombre = nombre;
         this.energia = energia;
     }
 
     public String getNombre() {
-        return nombre;
+        return this.nombre;
     }
 
     public int getEnergia() {
-        return energia;
+        return this.energia;
     }
 
     public int getEnergiaMaxima() {
-        return ENERGIAMAXIMA;
+        return this.ENERGIAMAXIMA;
     }
 
     public int tirarDado(){
         int dado = (int) ((Math.random() * 6)+1);
-        System.out.printf("\uD83C\uDFB2 [ %d ]",dado);
+        System.out.printf("\uD83C\uDFB2 [ %d ]\n",dado);
         return dado;
     }
 
