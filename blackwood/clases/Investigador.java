@@ -21,6 +21,8 @@ public class Investigador extends Personaje {
         return cargas;
     }
 
+
+
     public int getBotiquines() {
         return botiquines;
     }
