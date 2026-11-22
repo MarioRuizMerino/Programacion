@@ -5,7 +5,7 @@ public class Main {
         int[] vector = new int[10];
         int max = 0;
         int maxv = 0;
-        int min = 0;
+        int min = 10000;
         int minv = 0;
         Scanner sc = new Scanner(System.in);
 
