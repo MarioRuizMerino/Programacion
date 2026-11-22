@@ -15,9 +15,9 @@ public class Main {
 
             vector1[0] = vector[14];
             System.out.print(vector1[0] + " ");
-            for (int i = 0; i < vector.length-1; i++) {
-                vector1[i] = vector[i+1];
-                System.out.print(vector[i] + " ");
+            for (int i = 1; i < vector.length; i++) {
+                vector1[i] = vector[(i-1)];
+                System.out.print(vector1[i] + " ");
             }
         } catch (NumberFormatException nfe){
             System.out.println("**ERROR: Introduce un número entero");
