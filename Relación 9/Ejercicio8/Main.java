@@ -10,6 +10,7 @@ public class Main {
             System.out.print(vector[i] + " ");
         }
         media = total/10;
+        System.out.println();
 
         System.out.printf("La media es de %.2f", media);
     }
