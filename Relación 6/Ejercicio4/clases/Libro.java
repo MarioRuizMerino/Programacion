@@ -27,7 +27,7 @@ public class Libro {
     public void mostrarInformacion() {
         System.out.printf("%s", this.titulo);
         System.out.printf("%s", this.autor);
-        System.out.printf(this.prestado==false? "%s - %s - Disponible":"%s - %s - No disponible", this.titulo, this.autor );
+        System.out.printf(this.prestado == false ? "%s - %s - Disponible" : "%s - %s - No disponible", this.titulo, this.autor);
     }
 
     /**
@@ -36,7 +36,7 @@ public class Libro {
     public void prestar() {
         if (!prestado) {
             prestado = true;
-        }  else {
+        } else {
             System.out.printf("No se puede prestar %s: ya está prestado", this.titulo);
         }
     }
@@ -47,7 +47,7 @@ public class Libro {
     public void devolver() {
         if (prestado) {
             prestado = false;
-        }   else {
+        } else {
             System.out.printf("No se devolver %s: ya está disponible", this.titulo);
         }
     }
@@ -56,5 +56,6 @@ public class Libro {
      * Estar disponible.
      */
     public void estarDisponible() {
-        System.out.printf("%s - %s - %s\n",this.titulo, this.autor, !prestado?"Disponible":"No disponible");
+        System.out.printf("%s - %s - %s\n", this.titulo, this.autor, !prestado ? "Disponible" : "No disponible");
+    }
 }
