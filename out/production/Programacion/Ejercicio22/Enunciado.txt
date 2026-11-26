@@ -1,0 +1,9 @@
+1. Crea una clase llamada Jugador Arcade con los atributos: nombre, vidas, energía, puntuación
+2. Crea el constructor que reciba el nombre del jugador.
+3. Implementa los siguientes métodos
+    a. recibirDano: resta a la energía la cantidad indicada como parámetro. Si la energía
+    llega a 0 o menos resta 1 vida y reinicia la energía a 100.
+    b. ganarPuntos: suma los puntos indicados como parámetro al marcador.
+    c. mostrarPantalla: HUD de la máquina; muestra por pantalla el estado actual del jugador.
+    d. sigueJugando: comprueba si el jugador tiene los recursos mínimos para continuar la partida.
+    Esto es, si le quedan vidas devuelve true; en otro caso devuelve false.

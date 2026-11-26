@@ -29,64 +29,75 @@ public class Main{
         int cont = 0;
         int cont1 = 0;
 
+        ajedrez[i][j] = 2;
+
+        imprimirTablero(ajedrez);
         while(true){
+            if (cont+i >=8 || cont+j >=8){
+                break;
+            }
             int temp = 0;
             temp = cont + temp;
             ajedrez[i+temp][j+temp] = 1;
             System.out.printf("%d %d\n", i+temp, j+temp);
             cont++;
-            if (cont+i >=8 || cont+j >=8){
-                break;
-            }
         }
         cont = 0;
+        imprimirTablero(ajedrez);
         while(true){
-            int temp = 0;
+            if (cont+i >=8 || cont+j >=8 || cont+i <=0 || cont+j <=0){
+                break;
+            }
+            int temp = -1;
             temp = cont + temp;
             ajedrez[i+temp][j+temp] = 1;
             System.out.printf("%d %d\n", i+temp, j+temp);
             cont--;
-            if (cont+i >=8 || cont+j >=8 || cont+i >=0 || cont+j >=0){
-                break;
-            }
         }
         cont = 0;
+        imprimirTablero(ajedrez);
         while(true){
-            int temp = 0;
-            int temp1 = 0;
-            temp = cont + temp;
-            temp = cont1 + temp1;
-            ajedrez[i+temp][j+temp1] = 1;
-            System.out.printf("%d %d\n", i+temp, j+temp1);
-            cont--;
-            cont1++;
-            if (cont+i >=8 || cont+j >=8 || cont-i < 0 || cont+j >0){
+            if (cont+i >=8 || cont+j >=8 || i+cont < 0 || cont+j <0){
                 break;
             }
-        }
-        cont = 0;
-        cont1 = 0;
-        while(true){
             int temp = 0;
             int temp1 = 0;
             temp = cont + temp;
             temp1 = cont1 + temp1;
-            ajedrez[i+temp][j-temp1] = 1;
+            ajedrez[i+temp][j+temp1] = 1;
+            System.out.printf("%d %d\n", i+temp, j+temp1);
+            cont--;
+            cont1++;
+        }
+        cont = 0;
+        cont1 = 0;
+
+        imprimirTablero(ajedrez);
+        while(true){
+            if (cont+i >=8 || cont+j >=8 || cont+i < 0 || j+cont1 <0){
+                break;
+            }
+            int temp = 0;
+            int temp1 = 0;
+            temp = cont + temp;
+            temp1 = cont1 + temp1;
+            ajedrez[i+temp][j+temp1] = 1;
             System.out.printf("%d %d\n", i+temp, j+temp1);
             cont++;
             cont1--;
-            if (cont+i >=8 || cont+j >=8){
-                break;
-            }
         }
+        imprimirTablero(ajedrez);
 
+
+
+    }
+
+    private static void imprimirTablero(int[][] ajedrez){
         for (int k = 0; k < FILAS; k++) {
             for (int l = 0; l < COLUMNAS; l++) {
                 System.out.printf("%d  ", ajedrez[k][l]);
             }
             System.out.println();
         }
-
-
     }
 }
