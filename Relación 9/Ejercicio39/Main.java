@@ -2,42 +2,62 @@ public class Main {
     
     private static final int FILAS = 4; 
     private static final int COLUMNAS = 5; 
-    
-    public static void main(String[] args) {
+    private static boolean sigueJugando = false;
 
-        int x;
-        int y;
+    public static void main(String[] args) {
 
         int[][] mapa = new int[FILAS][COLUMNAS];
 
         System.out.println("¡BUSCA EL TESORO!");
 
-        mapa[generador()[0]][generador()[1]] = 2;
+        juego(mapa);
 
-        mapa[generador()[0]][generador()[1]] = 4;
 
+    }
+
+    public static void juego(int[][] mapa){
+
+        int x;
+        int y;
+
+        generarMapa(mapa);
 
         try {
-            while(true) {
+            do{
+                sigueJugando = true;
                 System.out.println();
                 mostrarMapa(mapa, false);
                 System.out.println();
-                System.out.print("Coordenada x: ");
-                x = Integer.parseInt(System.console().readLine());
                 System.out.print("Coordenada y: ");
+                x = Integer.parseInt(System.console().readLine());
+                System.out.print("Coordenada x: ");
                 y = Integer.parseInt(System.console().readLine());
 
                 if (comprobadorBomba(mapa, x, y)){
                     System.out.println("Cuidado, hay una mina cerca");
                 }
-            }
+
+            } while(sigueJugando);
         } catch (NumberFormatException nfe) {
             System.out.println("**ERROR: Introduce un número correcto.");
         } catch (ArrayIndexOutOfBoundsException aiobe) {
             System.out.println("**ERROR: Introduce un número dentro del array");
         }
+    }
 
+    public static void generarMapa(int[][] mapa){
 
+        int x = (int) (Math.random() * FILAS);
+        int y = (int) (Math.random() * COLUMNAS);
+
+        mapa[x][y] = 2;
+
+        do {
+            x = (int) (Math.random() * FILAS);
+            y = (int) (Math.random() * FILAS);
+        } while ((mapa[x][y] == 2));
+
+        mapa[x][y] = 4;
     }
 
     public static boolean comprobadorArray(int[][] mapa, int x, int y){
@@ -54,30 +74,28 @@ public class Main {
             if (mapa[x][y] == 2) {
                 bomba = true;
                 System.out.println("¡BOOOM! Lo siento, has perdido");
-                System.exit(0);
+                sigueJugando = false;
             } else if(mapa[x][y] == 4){
                 System.out.println("¡ENHORABUENA! ¡Has encontrado el tesoro!\n");
                 mostrarMapa(mapa, true);
-                System.exit(0);
+                sigueJugando = false;
             }else {
                 mapa[x][y] = 1;
 
                 for (int i = x-1; i <= x+1; i++) {
                     for (int j = y-1; j <= y+1; j++) {
                         if (!comprobadorArray(mapa, i, j)  && mapa[i][j] == 2) {
-    //                        mapa[i][j] = 1;
                             bomba = true;
                         }
                     }
                 }
             }
+        } else {
+            System.out.println("**WARNING: Array fuera de rango");
         }
         return bomba;
     }
 
-    public static int[] generador(){
-        return (new int[]{(int) (Math.random() *FILAS), (int) (Math.random() *COLUMNAS)});
-    }
     
     public static void mostrarMapa(int[][] mapa, boolean ganado){
         for (int i = mapa.length-1; 0 <= i ; i--) {
