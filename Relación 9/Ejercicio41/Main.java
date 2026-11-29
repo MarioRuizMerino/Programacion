@@ -1,3 +1,5 @@
+import java.util.InputMismatchException;
+
 public class Main {
 
     private static final int FILAS = 4;
@@ -61,20 +63,25 @@ public class Main {
 
         int x;
         int y;
+        try {
+            System.out.printf("Intentos restantes: %d\n", 10-cont);
+            System.out.printf("Introduce fila (0-%d): ", FILAS-1);
+            x = Integer.parseInt(System.console().readLine());
+            System.out.printf("Introduce columna (0-%d): ", COLUMNAS-1);
+            y = Integer.parseInt(System.console().readLine());
 
-        System.out.printf("Intentos restantes: %d\n", 10-cont);
-        System.out.printf("Introduce fila (0-%d): ", FILAS-1);
-        x = Integer.parseInt(System.console().readLine());
-        System.out.printf("Introduce columna (0-%d): ", COLUMNAS-1);
-        y = Integer.parseInt(System.console().readLine());
-
-        for (int i = 0; i < FILAS; i++) {
-            panel[i][y] = (panel[i][y]+1)%3;
-        }
-        for (int i = 0; i < COLUMNAS; i++) {
-            if (i != y) {
-                panel[x][i] = (panel[x][i]+1)%3;
+            for (int i = 0; i < FILAS; i++) {
+                panel[i][y] = (panel[i][y]+1)%3;
             }
+            for (int i = 0; i < COLUMNAS; i++) {
+                if (i != y) {
+                    panel[x][i] = (panel[x][i]+1)%3;
+                }
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("**ERROR: Introduce un número entero.");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("**ERROR: Introduce un número dentro del panel.");
         }
     }
 
