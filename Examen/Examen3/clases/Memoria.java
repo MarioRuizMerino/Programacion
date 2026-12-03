@@ -2,12 +2,12 @@ package clases;
 
 public class Memoria {
 
-    String[][] memoria;
+    Proceso[][] memoria;
 
     // Constructor de memoria
     public Memoria(int bancos, int bloques) {
 
-        this.memoria = new String[bancos][bloques];
+        this.memoria = new Proceso[bancos][bloques];
 
         for (int i = 0; i < bancos; i++) {
             for (int j = 0; j < bloques; j++) {
@@ -100,8 +100,8 @@ public class Memoria {
                     posicion[0] = i;
                     posicion[1] = j;
                 }
+                numLib = 0;
             }
-            numLib = 0;
         }
 
 
@@ -111,10 +111,10 @@ public class Memoria {
         // la memoria libre
         if (numMax >= cantMem){
             for (int i = 0; i < cantMem ; i++) {
-                memoria[posicion[0]][posicion[1]-numMax+1+i] = proceso.getNombre();
+                memoria[posicion[0]][posicion[1]-numMax+1+i] = memoria.getNombre();
             }
         } else{
-            System.out.printf("**ERROR: El proceso %s no se puede guardar en memoria\n", proceso.getNombre());
+            System.out.printf("**ERROR: El proceso %s no se puede guardar en memoria\n", memoria.getNombre());
         }
 
     }
@@ -131,7 +131,7 @@ public class Memoria {
 
     public void mostrarProcesosCargados(){
 
-        String ultimoProceso = "";
+        Proceso ultimoProceso ;
 
         System.out.println("Procesos en memoria:");
 
@@ -157,8 +157,8 @@ public class Memoria {
 
     }
 
-//    public void avanzarCiclo(){
-//
-//    }
+    public void avanzarCiclo(){
+        System.out.println(memoria);
+    }
 
 }

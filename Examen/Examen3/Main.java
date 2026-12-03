@@ -12,6 +12,7 @@ public class Main {
 
         String opcion = " ";
         int proc = 1;
+        Proceso temp = new Proceso(2);
 
 
 
@@ -26,6 +27,7 @@ public class Main {
 
                 Memoria memoria = new Memoria(bancos, bloques);
 
+                memoria.avanzarCiclo();
                 System.out.println("Pulsa INTRO para generar un proceso aleatorio y cargarlo en memoria.");
                 System.out.println("Pulsa M si quieres introducir un proceso manualmente.");
                 System.out.println("Pulsa S si quieres salir:");
