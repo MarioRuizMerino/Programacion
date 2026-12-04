@@ -47,8 +47,12 @@ public class Tablero {
 
     }
 
+    public int getDimension(){
+        return tablero.length;
+    }
+
     private void dibujarLinea(String ladoIzq, String ladoDer){
-        System.out.printf("   %s", ladoIzq);
+        System.out.printf("    %s", ladoIzq);
 
         for (int i = 0; i < tablero.length; i++) {
             System.out.print("\u2500\u2500\u2500");
@@ -61,7 +65,7 @@ public class Tablero {
 
         final String[] abecedario = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
 
-        System.out.print("     ");
+        System.out.print("      ");
         for (int i = 0; i < tablero.length; i++) {
             System.out.printf("%s  ", abecedario[i]);
         }
@@ -70,13 +74,9 @@ public class Tablero {
         dibujarLinea("\u250C", "\u2510");
 
         for (int i = 0; i < tablero.length; i++) {
-            System.out.printf(" %d \u2502", i);
+            System.out.printf(" %2d \u2502", i+1);
             for (int j = 0; j < tablero[0].length; j++) {
-                if (this.tablero[i][j] == VACIO) {
-                    System.out.printf(" %s ", SIMBOLO_VACIO + RESET);
-                } else {
-                    System.out.printf(" %s ", COLORES[this.tablero[i][j]] + SIMBOLO_FICHA + RESET);
-                }
+                System.out.printf(" %s ", (this.tablero[i][j] == VACIO)?SIMBOLO_VACIO + RESET:COLORES[this.tablero[i][j]] + SIMBOLO_FICHA + RESET);
             }
             System.out.println("\u2502");
         }
