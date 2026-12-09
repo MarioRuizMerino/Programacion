@@ -1,54 +1,92 @@
-import clases.Tablero;
-import clases.Coordenada;
+import clases.Tablero ;
+import clases.Coordenada ;
+import clases.Partida ;
+
+import java.util.Scanner ;
 
 public class Main {
     public static void main(String[] args) {
 
-        Tablero test = new Tablero(10);
-        test.rellenarHuecos();
-        test.mostrarTablero();
+        Scanner sc = new Scanner(System.in) ;
+        Partida partida = iniciarPartida(sc) ;
 
-        leerMovimiento(test);
+        jugarPartida(partida) ;
 
     }
 
-    private static void leerMovimiento(Tablero tablero){
-        String input ;
-        Coordenada coord1;
-        Coordenada coord2;
-        String[] coord;
+    private static Partida iniciarPartida(Scanner sc){
 
-        do {
+        String nombre ;
+        int input ;
+        Partida partida = null;
 
-            System.out.println("Introduce dos coordenadas (ej. C2 C3) o Q para salir");
-            System.out.println("───────────────────────────────────────────────────────────────────────────────────");
-            System.out.print("Movimiento >");
-            input = System.console().readLine();
-            coord = input.split(" ");
+        try {
 
-            if (input.equalsIgnoreCase("q")){
-                System.out.println("Partida finalizada. ¡Hasta pronto!");
-                System.exit(0);
-            }
+            System.out.print("Introduce tu nombre: ") ;
+            nombre = System.console().readLine() ;
+            System.out.print("Introduce el tamaño del tablero: ") ;
+            input = sc.nextInt() ;
+            partida = new Partida(nombre, input) ;
 
-            if (coord.length !=2){
-                System.out.println("**Debes introducir dos coordenadas**");
-            }
-
-
-        } while (coord.length !=2);
-
-
-        coord1 = new Coordenada( coord[0] );
-        coord2 = new Coordenada( coord[1] );
-
-        if (coord1.getColumna() > tablero.getDimension() || coord1.getColumna() < 0 ||
-                coord1.getFila() > tablero.getDimension() || coord1.getFila() < 0 ||
-                coord2.getColumna() > tablero.getDimension() || coord2.getColumna() < 0 ||
-                coord2.getFila() > tablero.getDimension() || coord2.getFila() < 0){
-            System.out.println("**ERROR: Las coordenadas están fuera del tablero.");
-            System.exit(-1);
+            partida.mostrar() ;
+        } catch (Exception e) {
+            System.out.println("**ERROR: Introduce un valor") ;
         }
+
+
+        return partida;
+    }
+
+
+    private static void jugarPartida(Partida partida){
+
+        String nombre ;
+        String input ;
+        Coordenada coord1 ;
+        Coordenada coord2 ;
+        String[] coord ;
+
+        try {
+            do {
+
+                do {
+
+
+
+                    System.out.println("Introduce dos coordenadas (ej. C2 C3) o Q para salir") ;
+                    System.out.println("───────────────────────────────────────────────────────────────────────────────────") ;
+                    System.out.print("Movimiento >") ;
+                    input = System.console().readLine() ;
+                    coord = input.split(" ") ;
+
+                    if (input.equalsIgnoreCase("q")){
+                        System.out.println("Partida finalizada. ¡Hasta pronto!") ;
+                        System.exit(0) ;
+                    }
+
+                    if (coord.length !=2){
+                        System.out.println("**Debes introducir dos coordenadas**") ;
+                    }
+
+
+                } while (coord.length !=2) ;
+
+
+                coord1 = new Coordenada( coord[0] ) ;
+                coord2 = new Coordenada( coord[1] ) ;
+
+                if (coord1.getColumna() > partida.getDimension() || coord1.getColumna() < 0 ||
+                        coord1.getFila() > partida.getDimension() || coord1.getFila() < 0 ||
+                        coord2.getColumna() > partida.getDimension() || coord2.getColumna() < 0 ||
+                        coord2.getFila() > partida.getDimension() || coord2.getFila() < 0){
+                    System.out.println("**ERROR: Las coordenadas están fuera del tablero.") ;
+                    System.exit(-1) ;
+                }
+            }while (true);
+            } catch (Exception ex) {
+                System.out.println("**ERROR: Introduce un valor") ;
+            }
+
     }
 
 
