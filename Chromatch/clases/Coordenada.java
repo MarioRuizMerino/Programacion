@@ -63,7 +63,7 @@ public class Coordenada {
     }
 
     public int getColumna() {
-        return this.columna ;
+        return this.columna-1 ;
     }
 
     public int getFila() {

@@ -2,6 +2,7 @@ import clases.Tablero ;
 import clases.Coordenada ;
 import clases.Partida ;
 
+import java.util.InputMismatchException;
 import java.util.Scanner ;
 
 public class Main {
@@ -29,7 +30,6 @@ public class Main {
             System.out.println();
             partida = new Partida(nombre, input) ;
 
-            partida.mostrar() ;
         } catch (Exception e) {
             System.out.println("**ERROR: Introduce un valor") ;
         }
@@ -52,7 +52,7 @@ public class Main {
 
                 do {
 
-
+                    partida.mostrar();
 
                     System.out.println("Introduce dos coordenadas (ej. C2 C3) o Q para salir") ;
                     System.out.println("───────────────────────────────────────────────────────────────────────────────────") ;
@@ -65,6 +65,7 @@ public class Main {
                         System.exit(0) ;
                     }
 
+
                     if (coord.length !=2){
                         System.out.println("**Debes introducir dos coordenadas**") ;
                     }
@@ -76,17 +77,14 @@ public class Main {
                 coord1 = new Coordenada( coord[0] ) ;
                 coord2 = new Coordenada( coord[1] ) ;
 
-                if (coord1.getColumna() > partida.getDimension() || coord1.getColumna() < 0 ||
-                        coord1.getFila() > partida.getDimension() || coord1.getFila() < 0 ||
-                        coord2.getColumna() > partida.getDimension() || coord2.getColumna() < 0 ||
-                        coord2.getFila() > partida.getDimension() || coord2.getFila() < 0){
-                    System.out.println("**ERROR: Las coordenadas están fuera del tablero.") ;
-                    System.exit(-1) ;
-                }
+                partida.realizarMovimiento(coord1, coord2);
+                System.out.printf("Se han elimnado %d fichas\n", partida.resolverCombinaciones());
             }while (true);
-            } catch (Exception ex) {
+            } catch (InputMismatchException ex) {
                 System.out.println("**ERROR: Introduce un valor") ;
-            }
+            } catch (IllegalArgumentException iae) {
+            System.out.println(iae.getMessage());
+        }
 
     }
 

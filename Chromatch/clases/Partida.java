@@ -2,8 +2,6 @@ package clases ;
 
 public class Partida {
 
-    private static final int[][] DIRECCIONES = { {-1, 0}, {1, 0}, {0, -1}, {0,1} };
-
     private String nombre ;
     private int puntuacion ;
     private Tablero tablero ;
@@ -44,5 +42,13 @@ public class Partida {
 
     public int getDimension() {
         return this.tablero.getDimension() ;
+    }
+
+    public void realizarMovimiento(Coordenada coor1, Coordenada coor2){
+        tablero.intercambiarFichas(coor1, coor2);
+    }
+
+    public int resolverCombinaciones(){
+        return tablero.resolverCombinaciones();
     }
 }
