@@ -2,6 +2,8 @@ package clases ;
 
 public class Partida {
 
+    private static final int[][] DIRECCIONES = { {-1, 0}, {1, 0}, {0, -1}, {0,1} };
+
     private String nombre ;
     private int puntuacion ;
     private Tablero tablero ;
@@ -22,7 +24,7 @@ public class Partida {
         for (int i = 0 ; i < tablero.getDimension()/2 ; i++) {
             System.out.print("  ") ;
         }
-        System.out.println("CHROMATCH") ;
+        System.out.println("\033[1mCHROMA\033[92mTCH\033[0m") ;
 
         System.out.print("     ") ;
         for (int i = 0 ; i < tablero.getDimension() ; i++) {

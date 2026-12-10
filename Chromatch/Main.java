@@ -26,6 +26,7 @@ public class Main {
             nombre = System.console().readLine() ;
             System.out.print("Introduce el tamaño del tablero: ") ;
             input = sc.nextInt() ;
+            System.out.println();
             partida = new Partida(nombre, input) ;
 
             partida.mostrar() ;

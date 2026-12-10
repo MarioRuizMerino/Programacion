@@ -1,7 +1,5 @@
 package clases ;
 
-import java.util.Locale;
-
 /**
  * The type Tablero.
  */
@@ -44,13 +42,6 @@ public class Tablero {
         return tablero.length ;
     }
 
-    private int getFila(String coordenada){
-        return Integer.parseInt(coordenada.substring(1));
-    }
-
-    private int getColumna(String coordenada){
-        return coordenada.toUpperCase().charAt(0) - 'A' + 1 ;
-    }
 
     private void checkCoordenadas(int fila, int col){
 
@@ -60,29 +51,35 @@ public class Tablero {
     }
 
 
-    private boolean checkCoordenadas(String coordenada){
+    private boolean checkCoordenadas(Coordenada coordenada){
 
-        int letra;
-        int num ;
+        int fil = coordenada.getFila();
+        int col = coordenada.getColumna();
 
-        letra = coordenada.toUpperCase().charAt(0) - 'A' + 1 ;
-        num = Integer.parseInt(coordenada.substring(1)) ;
-
-
-        return (letra > 0 && letra <= getDimension() && num > 0 && num <= getDimension());
+        return (fil > 0 && fil <= getDimension() && col > 0 && col <= getDimension());
     }
 
-    private boolean esVacia(String coordenada){
+    private boolean esVacia(int fil, int col){
 
-//        if (!checkCoordenadas(coordenada)){
-//            throw new IllegalArgumentException("**ERROR: Coordenada incorrecta");
-//        }
-        checkCoordenadas(getFila(coordenada), getColumna(coordenada));
+        checkCoordenadas(fil, col);
 
-        return ( tablero[coordenada.toUpperCase().charAt(0) - 'A' + 1][Integer.parseInt(coordenada.substring(1))]  == 0 ) ;
-//      return ( checkCoordenadas(coordenada)? tablero[coordenada.toUpperCase().charAt(0) - 'A' + 1][Integer.parseInt(coordenada.substring(1))]  == 0  : throw new IllegalArgumentException("**ERROR: Coordenada incorrecta") ) ;
+        return ( tablero[fil][col]  == VACIO ) ;
     }
 
+    private void colocarFicha(int fil, int col){
+        if (esVacia(fil, col)){
+            this.tablero[fil][col] = (int) (Math.random() * (COLORES.length - 1) + 1 );
+        }
+    }
+
+    private void colocarFicha(Coordenada coordenada){
+
+        int fil = coordenada.getFila();
+        int col = coordenada.getColumna();
+        if (esVacia(fil, col)){
+            this.tablero[fil][col] = (int) (Math.random() * (COLORES.length - 1) + 1 );
+        }
+    }
 
     /**
      * Rellenar huecos.
@@ -137,11 +134,12 @@ public class Tablero {
 
     }
 
-    private int obtenerFicha(String coordenada){
 
-        checkCoordenadas(getFila(coordenada), getColumna(coordenada));
+    private int obtenerFicha(Coordenada coordenada){
 
-        return (tablero[getFila(coordenada)][getColumna(coordenada)]) ;
+        checkCoordenadas(coordenada.getFila(), coordenada.getColumna());
+
+        return (tablero[coordenada.getFila()][coordenada.getColumna()]) ;
 
     }
 }
