@@ -75,9 +75,9 @@ public class Tablero {
         }
     }
 
-    private void colocarFicha(Coordenada coordenada){
+    private void colocarFicha(Coordenada coordenada, int ficha){
 
-        colocarFicha(coordenada.getFila(), coordenada.getColumna());
+        this.tablero[coordenada.getFila()][coordenada.getColumna()] = ficha ;
     }
 
     /**
@@ -165,15 +165,16 @@ public class Tablero {
 
         int temp;
 
-        checkCoordenadas(coor1);
-        checkCoordenadas(coor2);
+        if (!checkCoordenadas(coor1) || !checkCoordenadas(coor2)) {
+            throw new IllegalArgumentException("**ERROR: Coordenada fuera del tablero");
+        }
 
         if (sonAdyacentes(coor1, coor2)){
 
-            temp = this.tablero[coor1.getFila()][coor1.getColumna()] ;
+            temp = obtenerFicha(coor1) ;
 
-            this.tablero[coor1.getFila()][coor1.getColumna()] = this.tablero[coor2.getFila()][coor2.getColumna()] ;
-            this.tablero[coor2.getFila()][coor2.getColumna()] = temp ;
+            colocarFicha(coor1, obtenerFicha(coor2)) ;
+            colocarFicha(coor2, temp);
 
         } else {
             throw new IllegalArgumentException("**ERROR: Las fichas no son adyacentes");
@@ -284,7 +285,7 @@ public class Tablero {
                             this.tablero[i][j] = this.tablero[i-1][j];
                             this.tablero[i-1][j] = VACIO;
                         } else {
-                            this.tablero[i][j] = (int) (Math.random() * (COLORES.length - 1) + 1 ) ;
+                            colocarFicha(i, j);
                         }
                     }
                 }

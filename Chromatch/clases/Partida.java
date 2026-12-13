@@ -2,6 +2,7 @@ package clases ;
 
 public class Partida {
 
+    private static final String TITULO = "CHROMATCH";
     private static final int PUNTOS_FICHA = 10 ;
 
     private String nombre ;
@@ -31,10 +32,14 @@ public class Partida {
 
     public void mostrar(){
 
-        System.out.print("    ") ;
-        for (int i = 0 ; i < this.tablero.getDimension()/2 ; i++) {
-            System.out.print("  ") ;
-        }
+        int dimension = this.tablero.getDimension() * 3 ;
+        int espaciosTitulo = 4 + ((dimension - TITULO.length()) / 2);
+
+        System.out.print(" ") ;
+        System.out.printf("%s", " ".repeat(espaciosTitulo));
+//        for (int i = 0 ; i < espaciosTitulo ; i++) {
+//            System.out.print(" ") ;
+//        }
         System.out.println("\033[1mCHROMA\033[92mTCH\033[0m") ;
 
         System.out.print("     ") ;
@@ -76,9 +81,9 @@ public class Partida {
 
         this.puntuacion = this.puntuacion + fichas * PUNTOS_FICHA ;
 
-//        if (fichas >=1){
+        if (fichas >=1){
             this.movimientosRestantes--;
-//        }
+        }
 
         return fichas;
     }
