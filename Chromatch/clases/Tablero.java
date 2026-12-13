@@ -289,7 +289,7 @@ public class Tablero {
                     }
                 }
             }
-        } while (fin);
+        } while (!fin);
     }
 
 }

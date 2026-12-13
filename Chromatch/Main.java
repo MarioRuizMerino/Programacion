@@ -17,8 +17,12 @@ public class Main {
 
     private static Partida iniciarPartida(Scanner sc){
 
+        final int OBJ = 1000;
+        final int MAXMOV = 25;
+        
         String nombre ;
         int input ;
+        int dim ;
         Partida partida = null;
 
         try {
@@ -26,9 +30,9 @@ public class Main {
             System.out.print("Introduce tu nombre: ") ;
             nombre = System.console().readLine() ;
             System.out.print("Introduce el tamaño del tablero: ") ;
-            input = sc.nextInt() ;
+            dim = sc.nextInt() ;
             System.out.println();
-            partida = new Partida(nombre, input) ;
+            partida = new Partida(nombre, dim, OBJ, MAXMOV) ;
 
         } catch (Exception e) {
             System.out.println("**ERROR: Introduce un valor") ;
@@ -77,8 +81,16 @@ public class Main {
                 coord1 = new Coordenada( coord[0] ) ;
                 coord2 = new Coordenada( coord[1] ) ;
 
-                partida.realizarMovimiento(coord1, coord2);
-                System.out.printf("Se han elimnado %d fichas\n", partida.resolverCombinaciones());
+                System.out.printf("Se han elimnado %d fichas\n", partida.realizarMovimiento(coord1, coord2));
+
+                if (partida.haFinalizado()){
+                    if (partida.haGanado()){
+                        System.out.println("Enhorabuena!! Has ganado!!");
+                    } else{
+                        System.out.println("Vaya. Te has quedado sin movimientos");
+                    }
+                    System.exit(0);
+                }
             }while (true);
             } catch (InputMismatchException ex) {
                 System.out.println("**ERROR: Introduce un valor") ;
